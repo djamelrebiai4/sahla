@@ -78,7 +78,7 @@ async function download(url) {
   return filename;
 }
 
-const endpoints = ['teil1','teil2','teil3','spteil1','spteil2','sprechenTeil1','sprechenTeil2','horen','horensatz','schreiben','lesenThemen','notifications','content/versions'];
+const endpoints = ['teil1','teil2','teil3','spteil1','spteil2','sprechenTeil1','sprechenTeil2','sprechenTeil3','horen','horensatz','schreiben','lesenThemen','notifications','content/versions'];
 
 for (const endpoint of endpoints) {
   try {
