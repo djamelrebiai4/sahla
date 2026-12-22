@@ -10,14 +10,14 @@ function localApiPath(url) {
   const parsed = new URL(url, window.location.origin);
   const name = parsed.pathname.split('/').filter(Boolean).pop();
   if (!name) return null;
-  if (/^teil[123]$/.test(name)) return `/api/${name}.json`;
-  if (/^spteil[12]$/.test(name)) return `/api/${name}.json`;
-  if (/^sprechenTeil[123]$/.test(name)) return `/api/${name}.json`;
-  if (/^horen(satz)?$/.test(name) || name === 'horen') return `/api/${name}.json`;
-  if (name === 'horensatz') return '/api/horensatz.json';
-  if (name === 'schreiben') return '/api/schreiben.json';
-  if (name === 'lesenThemen') return '/api/lesenThemen.json';
-  if (name === 'notifications') return '/api/notifications.json';
+  if (/^teil[123]$/.test(name)) return `/data/${name}.json`;
+  if (/^spteil[12]$/.test(name)) return `/data/${name}.json`;
+  if (/^sprechenTeil[123]$/.test(name)) return `/data/${name}.json`;
+  if (/^horen(satz)?$/.test(name) || name === 'horen') return `/data/${name}.json`;
+  if (name === 'horensatz') return '/data/horensatz.json';
+  if (name === 'schreiben') return '/data/schreiben.json';
+  if (name === 'lesenThemen') return '/data/lesenThemen.json';
+  if (name === 'notifications') return '/data/notifications.json';
   return null;
 }
 

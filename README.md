@@ -24,4 +24,6 @@ changes.
 node scripts/refresh-offline.mjs
 ```
 
-The refresh script downloads public API payloads and audio files, then rewrites encrypted payloads for local `/media/` URLs.
+The refresh script downloads public API payloads and audio files, then rewrites
+encrypted payloads for local `/media/` URLs. Static mirrored payloads are stored
+in `data/` because Vercel reserves `api/` for serverless functions.

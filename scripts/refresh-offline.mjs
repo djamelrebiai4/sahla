@@ -5,8 +5,10 @@ import { webcrypto } from 'crypto';
 
 const root = process.cwd();
 const apiDir = path.join(root, 'api');
+const dataDir = path.join(root, 'data');
 const mediaDir = path.join(root, 'media');
 fs.mkdirSync(apiDir, { recursive: true });
+fs.mkdirSync(dataDir, { recursive: true });
 fs.mkdirSync(mediaDir, { recursive: true });
 
 const AES_KEY_HEX = 'ddf412b5dc00be09790e05e561511c6838a6dab729cd185fea19236b7d767bfa';
@@ -84,7 +86,9 @@ for (const endpoint of endpoints) {
   try {
     const data = await getJson(endpoint);
     const name = endpoint.replaceAll('/', '_') + '.json';
-    fs.writeFileSync(path.join(apiDir, name), JSON.stringify(data, null, 2));
+    const json = JSON.stringify(data, null, 2);
+    fs.writeFileSync(path.join(apiDir, name), json);
+    if (!endpoint.startsWith('content/')) fs.writeFileSync(path.join(dataDir, name), json);
     console.log(`Downloaded API ${endpoint}`);
   } catch (err) { console.warn(`Skipped ${endpoint}: ${err.message}`); }
 }
